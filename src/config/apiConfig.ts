@@ -50,7 +50,7 @@ export const OPENROUTESERVICE_ROUTING_URL = 'https://api.openrouteservice.org/v2
 export const UPLOADS_URL = `${LOCAL_URL}/uploads`;
 
 // Raw GitHub CDN for Instant High-Speed Media Delivery (Zero 404s, Global Caching)
-export const CLOUD_UPLOADS_CDN = 'https://raw.githubusercontent.com/lodhi36/sachin24/main/uploads';
+export const CLOUD_UPLOADS_CDN = 'https://raw.githubusercontent.com/lodhi36/r4/main/uploads';
 
 // Dynamic Server URL tracker (updated whenever active backend changes)
 let _dynamicServerUrl: string = (LOCAL_URL || `http://127.0.0.1:${CENTRAL_PORT}`).replace(/\/api\/?$/, '').replace(/\/+$/, '');
