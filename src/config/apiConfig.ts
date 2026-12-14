@@ -2,11 +2,11 @@
 // CENTRALIZED API CONFIGURATION - RIDE HUB
 // ============================================================
 // Live Production Backend: Render Cloud (24/7 online)
-// Cloud URL: https://sachin24.onrender.com
+// Cloud URL: https://r4-r729.onrender.com
 // ============================================================
 
-export const USE_CLOUD = false; // false = connects to Localhost / Computer IP
-export const CLOUD_URL = 'https://sachin24.onrender.com';
+export const USE_CLOUD = true; // true = connects to Render Cloud
+export const CLOUD_URL = 'https://r4-r729.onrender.com';
 
 // USB ADB Reverse (127.0.0.1:5000) or Local Network IP
 export const USE_LOCALHOST = false;
@@ -17,8 +17,10 @@ export const CENTRAL_PORT = '5000';
 export const OLA_MAPS_API_KEY = 'mjtBVYBi8g7MxQMmZCa53QOYCq2beDxhHds9vANS';
 export const OLA_MAPS_BASE_URL = 'https://api.olamaps.io';
 
-// Connect using Computer's Local IP or USB adb reverse
-export const LOCAL_URL = USE_LOCALHOST ? `http://127.0.0.1:${CENTRAL_PORT}` : `http://${CENTRAL_IP}:${CENTRAL_PORT}`;
+// Connect using Render Cloud, Computer's Local IP, or USB adb reverse
+export const LOCAL_URL = USE_CLOUD
+  ? CLOUD_URL
+  : (USE_LOCALHOST ? `http://127.0.0.1:${CENTRAL_PORT}` : `http://${CENTRAL_IP}:${CENTRAL_PORT}`);
 
 // Base URL for all REST API calls
 export const BASE_URL = `${LOCAL_URL}/api`;
@@ -114,5 +116,5 @@ export const CONNECTION_INFO = {
   activeUrl: LOCAL_URL,
   categoriesUrl: CATEGORIES_API_URL,
   port: USE_CLOUD ? '443 (HTTPS)' : CENTRAL_PORT,
-  ip: USE_CLOUD ? 'ride-hub-backend-4x3w.onrender.com' : CENTRAL_IP,
+  ip: USE_CLOUD ? 'r4-r729.onrender.com' : CENTRAL_IP,
 };

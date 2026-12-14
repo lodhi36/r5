@@ -442,7 +442,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
       reconnection: true,
       reconnectionAttempts: Infinity,
       reconnectionDelay: 1000,
-      timeout: 3500,
+      timeout: USE_CLOUD ? 15000 : 3500,
       auth: async (cb) => {
         try {
           const activeRole = ((await AsyncStorage.getItem('activeRole')) || '').toUpperCase();
